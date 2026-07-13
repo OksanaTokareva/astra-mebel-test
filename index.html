@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Калькулятор мебели</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Astra Mebel</p>
+          <h1>Быстрый расчёт мебели</h1>
+          <p class="subtitle">
+            Введите размеры изделия и цены за м² материалов. ЛДСП и ХДФ считаются в квадратных метрах, а отход, распил и средняя кромка уже заложены в цену ЛДСП.
+          </p>
+        </div>
+        <div class="hero-card">
+          <span>Минимальная рабочая версия</span>
+          <strong>расчёт обновляется автоматически</strong>
+        </div>
+      </section>
+
+      <form class="calculator" id="calculator">
+        <section class="panel">
+          <h2>Размеры изделия</h2>
+          <div class="grid three">
+            <label>
+              Ширина, мм
+              <input type="number" id="width" min="1" value="1200" />
+            </label>
+            <label>
+              Высота, мм
+              <input type="number" id="height" min="1" value="2200" />
+            </label>
+            <label>
+              Глубина, мм
+              <input type="number" id="depth" min="1" value="600" />
+            </label>
+          </div>
+          <p class="hint">Быстрый расчёт: ЛДСП = боковины + верх + низ, ХДФ = задняя стенка, фасады МДФ = лицевая площадь.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Материалы</h2>
+          <div class="grid two">
+            <label>
+              ЛДСП, ₽/м²
+              <input type="number" id="ldspPrice" min="0" value="1450" />
+            </label>
+            <label>
+              ХДФ, ₽/м²
+              <input type="number" id="hdfPrice" min="0" value="420" />
+            </label>
+            <label>
+              Фасады МДФ, ₽/м²
+              <input type="number" id="mdfPrice" min="0" value="3600" />
+            </label>
+            <div class="notice">
+              <strong>Важно:</strong> отход, распил и средняя кромка входят в цену ЛДСП за м². Отдельно кромка в быстром расчёте не добавляется.
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Фурнитура и прибыль</h2>
+          <div class="grid two">
+            <label>
+              Фурнитура, ₽
+              <input type="number" id="hardware" min="0" value="8500" />
+            </label>
+            <label>
+              Сборка и доставка, ₽
+              <input type="number" id="service" min="0" value="6000" />
+            </label>
+            <label>
+              Тип заказа
+              <select id="orderType">
+                <option value="standard">Стандартный — прибыль 40%</option>
+                <option value="complex">Сложный — прибыль 50%</option>
+              </select>
+            </label>
+            <label>
+              Минимальная прибыль, ₽
+              <input type="number" id="minProfit" min="0" value="10000" />
+            </label>
+          </div>
+          <p class="hint">Прибыль считается по выбранному проценту, но не меньше минимальной прибыли. Итоговая цена округляется вверх до 100 ₽.</p>
+        </section>
+
+        <aside class="result panel" aria-labelledby="calculationBreakdownTitle">
+          <h2 id="calculationBreakdownTitle">Расшифровка расчёта</h2>
+          <dl>
+            <div><dt>Площадь ЛДСП</dt><dd id="ldspArea">—</dd></div>
+            <div><dt>Площадь ХДФ</dt><dd id="hdfArea">—</dd></div>
+            <div><dt>Площадь фасадов</dt><dd id="mdfArea">—</dd></div>
+            <div><dt>ЛДСП</dt><dd id="ldspCost">—</dd></div>
+            <div><dt>ХДФ</dt><dd id="hdfCost">—</dd></div>
+            <div><dt>Фасады МДФ</dt><dd id="mdfCost">—</dd></div>
+            <div><dt>Стоимость фурнитуры</dt><dd id="hardwareCost">—</dd></div>
+            <div><dt>Сборка и доставка</dt><dd id="serviceCost">—</dd></div>
+            <div><dt>Себестоимость</dt><dd id="baseCost">—</dd></div>
+            <div><dt>Прибыль</dt><dd id="profitValue">—</dd></div>
+            <div><dt>Итог до округления</dt><dd id="priceBeforeRounding">—</dd></div>
+            <div><dt>Округление до 100 ₽</dt><dd id="roundingValue">—</dd></div>
+            <div><dt>Итог после округления</dt><dd id="priceAfterRounding">—</dd></div>
+          </dl>
+          <div class="total">
+            <span>Итоговая цена</span>
+            <strong id="totalPrice">—</strong>
+          </div>
+          <button type="button" id="resetButton">Вернуть пример</button>
+        </aside>
+      </form>
+    </main>
+    <script src="src/main.js" defer></script>
+  </body>
+</html>
