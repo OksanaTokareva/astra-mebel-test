@@ -80,8 +80,8 @@ function renderCalculation() {
   const calculatedProfit = baseCost * profitRate;
   const profitValue = Math.max(calculatedProfit, valueOf('minProfit'));
   const priceBeforeRounding = baseCost + profitValue;
-  const totalPrice = roundUpToHundred(priceBeforeRounding);
-  const roundingValue = totalPrice - priceBeforeRounding;
+  const priceAfterRounding = roundUpToHundred(priceBeforeRounding);
+  const roundingValue = priceAfterRounding - priceBeforeRounding;
 
   output.ldspArea.textContent = `${square.format(ldspArea)} м²`;
   output.hdfArea.textContent = `${square.format(hdfArea)} м²`;
@@ -95,8 +95,8 @@ function renderCalculation() {
   output.profitValue.textContent = `${money(profitValue)} (${Math.round(profitRate * 100)}%)`;
   output.priceBeforeRounding.textContent = money(priceBeforeRounding);
   output.roundingValue.textContent = money(roundingValue);
-  output.priceAfterRounding.textContent = money(totalPrice);
-  output.totalPrice.textContent = money(totalPrice);
+  output.priceAfterRounding.textContent = money(priceAfterRounding);
+  output.totalPrice.textContent = money(priceAfterRounding);
 }
 
 function resetDefaults() {
